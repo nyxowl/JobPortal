@@ -22,7 +22,7 @@ namespace JobPortal.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("JobPortal.Api.Models.Application", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.Applications.Application", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -55,7 +55,7 @@ namespace JobPortal.Api.Migrations
                     b.ToTable("Applications");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.JobPost", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.JobPosts.JobPost", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -106,7 +106,7 @@ namespace JobPortal.Api.Migrations
                     b.ToTable("JobPosts");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.User", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.Resumes.Resume", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -118,38 +118,43 @@ namespace JobPortal.Api.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("FirstName")
+                    b.Property<string>("Experience")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("LastName")
+                    b.Property<string>("FileUrl")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("PasswordHash")
+                    b.Property<string>("FullName")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("RefreshToken")
+                    b.Property<string>("Location")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("RefreshTokenExpiryTime")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Role")
+                    b.Property<int>("SeekerId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
+                    b.Property<string>("Skills")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Resumes");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.UserProfile", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.UserProfiles.UserProfile", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -195,15 +200,64 @@ namespace JobPortal.Api.Migrations
                     b.ToTable("UserProfiles");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.Application", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.Users.User", b =>
                 {
-                    b.HasOne("JobPortal.Api.Models.JobPost", "JobPost")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordResetToken")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("RefreshTokenExpiryTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.Applications.Application", b =>
+                {
+                    b.HasOne("JobPortal.Api.Models.Foundations.JobPosts.JobPost", "JobPost")
                         .WithMany()
                         .HasForeignKey("JobPostId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("JobPortal.Api.Models.User", "User")
+                    b.HasOne("JobPortal.Api.Models.Foundations.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -214,33 +268,33 @@ namespace JobPortal.Api.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.JobPost", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.JobPosts.JobPost", b =>
                 {
-                    b.HasOne("JobPortal.Api.Models.User", null)
+                    b.HasOne("JobPortal.Api.Models.Foundations.Users.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("JobPortal.Api.Models.User", "User")
+                    b.HasOne("JobPortal.Api.Models.Foundations.Users.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId1");
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.UserProfile", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.UserProfiles.UserProfile", b =>
                 {
-                    b.HasOne("JobPortal.Api.Models.User", "User")
+                    b.HasOne("JobPortal.Api.Models.Foundations.Users.User", "User")
                         .WithOne("Profile")
-                        .HasForeignKey("JobPortal.Api.Models.UserProfile", "UserId")
+                        .HasForeignKey("JobPortal.Api.Models.Foundations.UserProfiles.UserProfile", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("JobPortal.Api.Models.User", b =>
+            modelBuilder.Entity("JobPortal.Api.Models.Foundations.Users.User", b =>
                 {
                     b.Navigation("Profile");
                 });
